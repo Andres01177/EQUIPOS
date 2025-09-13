@@ -1,0 +1,51 @@
+@startuml casosusoEQUIPOS
+
+class Usuario {
+    - id: int
+    - nombre: String
+    - correo: String
+    - esMoroso: boolean
+    + solicitarPrestamo()
+    + devolverEquipo()
+}
+
+class AdministradorEQUIPOS {
+    - id: int
+    - nombre: String
+    + aprobarPrestamo()
+    + rechazarPrestamo()
+    + registrarEquipo()
+}
+
+class Equipo {
+    - id: int
+    - tipo: String
+    - especificaciones: String
+    - estado: String
+    + estaDisponible(): boolean
+}
+
+class Prestamo {
+    - id: int
+    - fechaInicio: Date
+    - fechaFin: Date
+    - estado: String
+    + calcularMulta(): double
+    + confirmar(): void 
+    + entregar(): void
+    + cancelar(): void
+}
+
+class Notificacion {
+    - id: int
+    - mensaje: String
+    - fechaEnvio: Date
+    + enviar(usuario: Usuario): void
+}
+
+Usuario "1" --> "*" Prestamo 
+Administrador "1" --> "*" Prestamo 
+Equipo "1" --> "0..1" Prestamo 
+Prestamo "*" --> "*" Notificacion 
+
+@enduml

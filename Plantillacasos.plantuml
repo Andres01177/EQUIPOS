@@ -1,0 +1,37 @@
+@startuml casosusoPrestamoEquipos
+left to right direction
+
+actor "Estudiante" as est
+actor "Administrador" as admin
+
+rectangle "Plataforma de Préstamo de Equipos Tecnológicos" {
+    usecase "Registrar Usuario" as UC1
+    usecase "Iniciar Sesión" as UC2
+    usecase "Ver Equipos Disponibles" as UC3
+    usecase "Solicitar Préstamo" as UC4
+    usecase "Consultar Historial de Préstamos" as UC5
+    usecase "Recibir Notificaciones" as UC6
+    usecase "Recibir Recordatorios" as UC7
+    
+
+    usecase "Registrar/Actualizar Equipos" as UC8
+    usecase "Aprobar/Rechazar Préstamo" as UC9
+    usecase "Registrar Multas por Retraso" as UC10
+    usecase "Bloquear Usuarios Morosos" as UC11
+}
+
+est --> UC1
+est --> UC2
+est --> UC3
+est --> UC4
+est --> UC5
+est <-- UC6
+est <-- UC7
+
+admin --> UC2
+admin --> UC8
+admin --> UC9
+admin --> UC10
+admin --> UC11
+
+@enduml
